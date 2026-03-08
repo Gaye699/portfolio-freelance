@@ -1,26 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@300;400;500;600;700;800;900&display=swap');
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-dark: #06050F;
+  --color-purple: #CDA5D5;
+  --color-lime: #E8FE74;
+ --background-minder-gradient: linear-gradient(304deg, #CDA5D5 0%, #FBE4FF 47%, #E8FE74 100%);
+  --font-schibsted: "Schibsted Grotesk", sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html, body {
+  overflow-x: hidden;
+  max-width: 100vw;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-schibsted);
+  background: var(--color-dark);
+  color: white;
+  -webkit-font-smoothing: antialiased;
+}
+
+@utility tag-performance {
+  @apply px-5 py-3 rounded-full font-schibsted text-xl;
+  border: 2px solid transparent;
+  background: 
+    linear-gradient(#06050F, #06050F) padding-box,
+    linear-gradient(304deg, #CDA5D5 0%, #FBE4FF 47%, #E8FE74 100%) border-box;
+}
+
+@utility text-gradient {
+  background: linear-gradient(304deg, #CDA5D5 0%, #FBE4FF 47%, #E8FE74 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@utility tag-border {
+  border: 2px solid transparent;
+  background: 
+    linear-gradient(#06050F, #06050F) padding-box,
+    linear-gradient(304deg, #CDA5D5 0%, #FBE4FF 47%, #E8FE74 100%) border-box;
 }
